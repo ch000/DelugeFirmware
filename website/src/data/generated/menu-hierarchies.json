@@ -2240,6 +2240,28 @@
               "tag": "c1.1"
             },
             {
+              "varName": "defaultNewSongMenu",
+              "token": "STRING_FOR_DEFAULT_UI_DEFAULT_NEW_SONG_MODE",
+              "oled": "New Song",
+              "code": "NEWS",
+              "children": [
+                {
+                  "varName": "virtualSelector_defaultNewSongMenu_0",
+                  "token": "STRING_FOR_DEFAULT_UI_DEFAULT_NEW_SONG_MODE_BLANK",
+                  "oled": "Blank song",
+                  "code": "BLNK",
+                  "children": []
+                },
+                {
+                  "varName": "virtualSelector_defaultNewSongMenu_1",
+                  "token": "STRING_FOR_DEFAULT_UI_DEFAULT_STARTUP_SONG_MODE_TEMPLATE",
+                  "oled": "Template song (Default.xml)",
+                  "code": "TMPL",
+                  "children": []
+                }
+              ]
+            },
+            {
               "varName": "defaultPadBrightness",
               "token": "STRING_FOR_DEFAULT_PAD_BRIGHTNESS",
               "oled": "Pad Brightness",

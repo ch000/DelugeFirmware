@@ -230,6 +230,7 @@ enum Entries {
 200: USB audio output source (usb_audio::OutputSource)
 201-202: gold encoder acceleration cap in hundredths, little endian
 203-204: black encoder acceleration cap in hundredths, little endian
+205: default new song mode (NewSongMode)
 */
 
 uint8_t defaultScale;
@@ -270,6 +271,7 @@ bool automationNudgeNote = true;
 bool automationDisableAuditionPadShortcuts = true;
 
 StartupSongMode defaultStartupSongMode;
+NewSongMode defaultNewSongMode;
 
 bool highCPUUsageIndicator;
 
@@ -384,6 +386,7 @@ void resetSettings() {
 	resetAutomationSettings();
 
 	defaultStartupSongMode = StartupSongMode::BLANK;
+	defaultNewSongMode = NewSongMode::BLANK;
 
 	defaultSliceMode = SampleRepeatMode::CUT;
 
@@ -894,6 +897,8 @@ void readSettings() {
 	usb_audio::outputSource = (buffer[200] < usb_audio::kNumOutputSources)
 	                              ? static_cast<usb_audio::OutputSource>(buffer[200])
 	                              : usb_audio::OutputSource::MAIN_MIX;
+
+	defaultNewSongMode = (buffer[205] < kNumNewSongMode) ? static_cast<NewSongMode>(buffer[205]) : NewSongMode::BLANK;
 }
 
 /// Sanity-check the pre-c1.3 MIDI-follow block (bytes 126-145) before migrating it. Same checks the deleted
@@ -1169,6 +1174,7 @@ void writeSettings() {
 	buffer[202] = gold_encoder_multiplier >> 8;
 	buffer[203] = black_encoder_multiplier & 0xff;
 	buffer[204] = black_encoder_multiplier >> 8;
+	buffer[205] = util::to_underlying(defaultNewSongMode);
 
 	R_SFLASH_EraseSector(0x80000 - 0x1000, SPIBSC_CH, SPIBSC_CMNCR_BSZ_SINGLE, 1, SPIBSC_OUTPUT_ADDR_24);
 	R_SFLASH_ByteProgram(0x80000 - 0x1000, buffer.data(), 256, SPIBSC_CH, SPIBSC_CMNCR_BSZ_SINGLE, SPIBSC_1BIT,

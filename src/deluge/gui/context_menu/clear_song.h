@@ -30,6 +30,9 @@ public:
 
 	std::span<char const*> getOptions() override;
 	bool acceptCurrentOption() override;
+
+private:
+	bool loadTemplateSong();
 };
 
 extern ClearSong clearSong;

@@ -1138,6 +1138,13 @@ enum class LaunchStyle { DEFAULT, FILL, ONCE };
 enum class StartupSongMode { BLANK, TEMPLATE, LASTOPENED, LASTSAVED };
 constexpr auto kNumStartupSongMode = util::to_underlying(StartupSongMode::LASTSAVED) + 1;
 
+/// @brief What Shift + Load ("new song") gives you: an empty song, or a fresh copy of the template song.
+enum class NewSongMode { BLANK, TEMPLATE };
+constexpr auto kNumNewSongMode = util::to_underlying(NewSongMode::TEMPLATE) + 1;
+
+/// The user-editable template song, used by StartupSongMode::TEMPLATE and NewSongMode::TEMPLATE.
+constexpr char const* kTemplateSongPath = "SONGS/DEFAULT.XML";
+
 /// @brief What the screensaver shows once the idle timeout expires. OLED only.
 ///
 /// @note Persisted to flash by value, so the order is fixed.

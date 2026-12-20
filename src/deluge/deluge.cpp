@@ -605,7 +605,7 @@ PLACE_SDRAM_TEXT void setupBlankSong() {
 PLACE_SDRAM_TEXT void setupStartupSong() {
 
 	auto startupSongMode = FlashStorage::defaultStartupSongMode;
-	auto defaultSongFullPath = "SONGS/DEFAULT.XML";
+	auto defaultSongFullPath = kTemplateSongPath;
 	auto filename =
 	    startupSongMode == StartupSongMode::TEMPLATE ? defaultSongFullPath : runtimeFeatureSettings.getStartupSong();
 	String failSafePath;

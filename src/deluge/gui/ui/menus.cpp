@@ -49,6 +49,7 @@
 #include "gui/menu_item/defaults/keyboard_layout.h"
 #include "gui/menu_item/defaults/magnitude.h"
 #include "gui/menu_item/defaults/metronome_volume.h"
+#include "gui/menu_item/defaults/new_song_mode.h"
 #include "gui/menu_item/defaults/pad_brightness.h"
 #include "gui/menu_item/defaults/patch_cable_polarity.h"
 #include "gui/menu_item/defaults/scale.h"
@@ -1579,6 +1580,8 @@ defaults::MetronomeVolume defaultMetronomeVolumeMenu{STRING_FOR_METRONOME, STRIN
 defaults::PatchCablePolarity defaultPatchCablePolarityMenu{STRING_FOR_DEFAULT_POLARITY, STRING_FOR_DEFAULT_POLARITY};
 defaults::StartupSongModeMenu defaultStartupSongMenu{STRING_FOR_DEFAULT_UI_DEFAULT_STARTUP_SONG_MODE,
                                                      STRING_FOR_DEFAULT_UI_DEFAULT_STARTUP_SONG_MODE};
+defaults::NewSongModeMenu defaultNewSongMenu{STRING_FOR_DEFAULT_UI_DEFAULT_NEW_SONG_MODE,
+                                             STRING_FOR_DEFAULT_UI_DEFAULT_NEW_SONG_MODE};
 defaults::PadBrightness defaultPadBrightness{STRING_FOR_DEFAULT_PAD_BRIGHTNESS,
                                              STRING_FOR_DEFAULT_PAD_BRIGHTNESS_MENU_TITLE};
 defaults::SliceMode defaultSliceMode{STRING_FOR_DEFAULT_SLICE_MODE, STRING_FOR_DEFAULT_SLICE_MODE_MENU_TITLE};
@@ -1621,6 +1624,7 @@ Submenu defaultsSubmenu{
         &defaultMetronomeVolumeMenu,
         &defaultPatchCablePolarityMenu,
         &defaultStartupSongMenu,
+        &defaultNewSongMenu,
         &defaultPadBrightness,
         &defaultSliceMode,
         &defaultHighCPUUsageIndicatorMode,

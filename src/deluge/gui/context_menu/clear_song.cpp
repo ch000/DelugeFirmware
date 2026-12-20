@@ -17,6 +17,8 @@
 
 #include "gui/context_menu/clear_song.h"
 #include "gui/l10n/l10n.h"
+#include "gui/ui/load/load_song_ui.h"
+#include "gui/ui_timer_manager.h"
 #include "gui/views/view.h"
 #include "hid/display/display.h"
 #include "hid/led/indicator_leds.h"
@@ -28,6 +30,8 @@
 #include "playback/playback_handler.h"
 #include "processing/engines/audio_engine.h"
 #include "storage/audio/audio_file_manager.h"
+#include "storage/flash_storage.h"
+#include "storage/storage_manager.h"
 
 extern void setUIForLoadedSong(Song* song);
 extern void deleteOldSongBeforeLoadingNew();
@@ -69,11 +73,56 @@ void ClearSong::focusRegained() {
 	indicator_leds::blinkLed(IndicatorLED::BACK);
 }
 
+/// Loads the template song (SONGS/DEFAULT.XML) through the regular song-loading path, the same way the TEMPLATE
+/// startup mode does. Returns false if that wasn't attempted, in which case the caller makes a blank song instead.
+bool ClearSong::loadTemplateSong() {
+	if (!StorageManager::fileExists(kTemplateSongPath)) {
+		return false;
+	}
+
+	// The song browser opens on the current song's folder and name, so point those at the template just while it
+	// opens. They're put back straight away, so that the current song is unharmed if the load then fails.
+	String oldName;
+	String oldDirPath;
+	oldName.set(&currentSong->name);
+	oldDirPath.set(&currentSong->dirPath);
+	currentSong->setSongFullPath(kTemplateSongPath);
+	bool opened = openUI(&loadSongUI);
+	currentSong->name.set(&oldName);
+	currentSong->dirPath.set(&oldDirPath);
+	if (!opened) {
+		return false;
+	}
+
+	// Make sure the browser really did land on the template, rather than on some neighbouring song.
+	FileItem* fileItem = Browser::getCurrentFileItem();
+	if (fileItem == nullptr || fileItem->isFolder || !fileItem->filename.equalsCaseIrrespective("DEFAULT.XML")) {
+		currentUIMode = UI_MODE_NONE;
+		uiTimerManager.unsetTimer(TimerName::UI_SPECIFIC); // Stop the browser's scroll-in animation
+		loadSongUI.close();
+		return false;
+	}
+
+	Song* songBefore = currentSong;
+	loadSongUI.performLoad();
+
+	// Wipe the name, so that saving asks for a new one instead of overwriting the template. If the load failed with
+	// the old song still in place, leave that one alone.
+	if (currentSong != songBefore || !currentSong->name.equalsCaseIrrespective(&oldName)) {
+		currentSong->name.clear();
+	}
+	return true;
+}
+
 bool ClearSong::acceptCurrentOption() {
 	if (playbackHandler.playbackState
 	    && (playbackHandler.isInternalClockActive() || currentPlaybackMode == &arrangement)) {
 
 		playbackHandler.endPlayback();
+	}
+
+	if (FlashStorage::defaultNewSongMode == NewSongMode::TEMPLATE && loadTemplateSong()) {
+		return true;
 	}
 
 	actionLogger.deleteAllLogs();

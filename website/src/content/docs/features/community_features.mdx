@@ -333,6 +333,10 @@ Here is a list of general improvements that have been made, ordered from newest 
     will enable you to edit it later on and to replace the default blank song by a user-defined template.
   - `LAST OPENED SONG` : it will load the last long that you `OPENED` before shutting down the Deluge.
   - `LAST SAVED SONG` : it will load the least songs that you `SAVED` before shutting down the Deluge.
+- The template can also be used for new songs: with `MENU > DEFAULTS > NEW SONG` set to `TEMPLATE`, :key[Shift + Load]
+  (new song) loads `DEFAULT.XML` instead of creating a blank song. The song name is cleared after loading, so saving
+  asks for a new name rather than overwriting the template. If `SONGS/DEFAULT.XML` doesn't exist, a blank song is
+  created as usual. To make your own template, save a song as `DEFAULT` in the `SONGS` folder.
 - In case of issue loading a song, a failsafe mode will be triggered :
   - If a crash occurs at startup loading a song, it will automatically deactivate the feature and will show you at startup which song is having issues.
   - the feature will be deactivated until either:

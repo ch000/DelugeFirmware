@@ -78,6 +78,7 @@ extern bool automationNudgeNote;
 extern bool automationDisableAuditionPadShortcuts;
 
 extern StartupSongMode defaultStartupSongMode;
+extern NewSongMode defaultNewSongMode;
 extern uint8_t defaultPadBrightness;
 extern SampleRepeatMode defaultSliceMode;
 extern bool highCPUUsageIndicator;
